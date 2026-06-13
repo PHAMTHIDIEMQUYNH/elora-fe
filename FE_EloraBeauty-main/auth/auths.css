@@ -1,0 +1,178 @@
+/* ===== ELORA - Auth Styles (Luxury & Centered) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@200;300;400;500;600&display=swap');
+
+:root {
+    --accent: #ff1493;
+    --pink-pastel: #fbcfe8;
+    --pink-light: #fdf2f8;
+    --text-dark: #2D2124;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    background: radial-gradient(circle at top right, #fff5f8, transparent),
+                radial-gradient(circle at bottom left, #fff0f5, transparent);
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+}
+
+/* Card chính - Bo góc lớn, Shadow mịn */
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 4rem 3rem;
+    border-radius: 3.5rem;
+    border: 1px solid rgba(252, 228, 236, 0.8);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    position: relative;
+}
+
+.auth-logo {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.auth-logo h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+.auth-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.3rem;
+    font-weight: 500;
+    font-style: italic; /* Chào mừng bạn quay lại IN NGHIÊNG */
+    margin-bottom: 2.5rem;
+    color: var(--text-dark);
+}
+
+/* Input Fields - Căn chỉnh lại padding và border */
+.input-group {
+    margin-bottom: 1.8rem;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(45, 33, 36, 0.4);
+    margin-bottom: 10px;
+    padding-left: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    background: #f8f9fa; /* Màu trắng xám rất nhạt */
+    border: 1px solid #eee;
+    padding: 14px 22px;
+    border-radius: 1.5rem;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--pink-pastel);
+    background: white;
+    box-shadow: 0 5px 15px rgba(251, 207, 232, 0.3);
+}
+
+/* Fix lỗi màu xanh khi trình duyệt tự điền mật khẩu */
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+}
+
+/* Link Quên mật khẩu - Click được và đẹp */
+.forgot-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.forgot-link:hover {
+    opacity: 0.7;
+    text-decoration: underline;
+}
+
+/* Nút bấm */
+.btn-auth {
+    width: 100%;
+    background-color: var(--pink-pastel);
+    color: var(--text-dark);
+    padding: 1.2rem;
+    border-radius: 5rem;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    box-shadow: 0 10px 20px rgba(251, 207, 232, 0.4);
+}
+
+.btn-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(251, 207, 232, 0.5);
+}
+
+/* Popup / Modal - Luôn nằm trên cùng */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-blur: 15px; /* Làm mờ nền cực đẹp */
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999; /* Đảm bảo nổi lên trên hết */
+}
+
+.modal-card {
+    background: white;
+    padding: 3.5rem 2.5rem;
+    border-radius: 3rem;
+    width: 95%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.2);
+}
+
+.hidden { display: none !important; }
+
+.animate-fadeIn {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}

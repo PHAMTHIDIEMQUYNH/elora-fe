@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELORA | Giới Thiệu - Phân Phối Mỹ Phẩm Chính Hãng</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/chung.css">
+    <link rel="stylesheet" href="gioi-thieu.css">
+</head>
+<body class="font-body text-text-soft antialiased ethereal-bg overflow-x-hidden">
+    <!-- Header - Trang Giới Thiệu -->
+<header class="sticky top-0 z-50 bg-white/60 backdrop-blur-xl border-b border-primary/30 px-6 lg:px-20 py-5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center gap-16">
+            <a class="flex items-center gap-2 group" href="../trang-chu/trang-chu.html">
+                <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                <h1 class="text-3xl font-display font-medium tracking-[0.15em] text-text-soft">ELORA</h1>
+            </a>
+            
+            <!-- Navigation Desktop - Về Elora được active -->
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../trang-chu/trang-chu.html">Trang chủ</a>
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../danh-sach-san-pham/danh-sach-san-pham.html">Sản phẩm</a>
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors text-accent" href="gioi-thieu.html">Về Elora</a>
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../lien-he/lien-he.html">Liên hệ</a>
+            </nav>
+        </div>
+
+        <!-- Header Right (giống nhau) -->
+        <div class="flex items-center gap-4">
+            <div class="hidden sm:flex items-center bg-primary/20 rounded-full px-5 py-2">
+                <span class="material-symbols-outlined text-accent text-lg">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-xs w-28 placeholder:text-text-soft/50" placeholder="Tìm kiếm..." type="text" id="searchInput">
+            </div>
+            
+            <div class="relative" id="userMenu">
+                <button class="flex items-center gap-2 p-2 hover:bg-primary/30 rounded-full transition-all" id="userMenuButton">
+                    <span class="material-symbols-outlined text-text-soft" id="userIcon">account_circle</span>
+                    <span class="hidden md:inline text-sm font-medium cursor-pointer" id="userNameDisplay" onclick="window.location.href='../dang-nhap/dang-nhap.html'">Đăng nhập</span>
+                </button>
+                <div class="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-primary/30 hidden z-50" id="userDropdown"></div>
+            </div>
+            
+            <button class="p-2 hover:bg-primary/30 rounded-full transition-all relative" id="cartButton" onclick="handleCartClick()">
+                <span class="material-symbols-outlined text-text-soft">shopping_basket</span>
+                <span class="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full" id="cartNotification"></span>
+            </button>
+            
+            <button class="md:hidden p-2" id="menuButton">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="hidden md:hidden mt-4 pb-4" id="mobileMenu">
+        <nav class="flex flex-col gap-4">
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../trang-chu/trang-chu.html">Trang chủ</a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../danh-sach-san-pham/danh-sach-san-pham.html">Sản phẩm</a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors text-accent" href="gioi-thieu.html">Về Elora</a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../lien-he/lien-he.html">Liên hệ</a>   
+            <hr class="border-primary/30 my-2">
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../dang-nhap/dang-nhap.html">
+                <span class="material-symbols-outlined text-sm align-middle mr-2">login</span>
+                Đăng nhập
+            </a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../dang-ky/dang-ky.html">
+                <span class="material-symbols-outlined text-sm align-middle mr-2">person_add</span>
+                Đăng ký
+            </a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../theo-doi-don-hang/theo-doi-don-hang.html">
+                <span class="material-symbols-outlined text-sm align-middle mr-2">receipt</span>
+                Đơn hàng của tôi
+            </a>
+        </nav>
+    </div>
+</header>
+
+
+
+        <!-- Main Content -->
+        <main class="flex-1">
+            <!-- Hero Section -->
+            <section class="relative px-6 lg:px-20 py-20 lg:py-32 overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[100px] -z-10"></div>
+                <div class="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full blur-[80px] -z-10"></div>
+                
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                        <div data-aos="fade-right" data-aos-duration="1000">
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="h-[1px] w-8 bg-accent"></span>
+                                <span class="text-accent font-medium tracking-[0.3em] text-[10px] uppercase">Về chúng tôi</span>
+                            </div>
+                            <h1 class="text-5xl lg:text-7xl font-display leading-tight text-text-soft mb-6">
+                                Câu chuyện về <span class="font-script text-accent">ELORA</span>
+                            </h1>
+                            <p class="text-lg text-text-soft/70 leading-relaxed mb-8">
+                                Hơn cả một thương hiệu mỹ phẩm, ELORA là hành trình tôn vinh vẻ đẹp tự nhiên 
+                                của người phụ nữ hiện đại thông qua những sản phẩm được chọn lọc kỹ lưỡng từ 
+                                các thương hiệu uy tín, chất lượng, được kiểm định nghiêm ngặt.
+                            </p>
+                            <div class="flex items-center gap-6">
+                                <div class="flex -space-x-3">
+                                    <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full border-3 border-white" alt="Customer">
+                                    <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-12 h-12 rounded-full border-3 border-white" alt="Customer">
+                                    <img src="https://randomuser.me/api/portraits/women/91.jpg" class="w-12 h-12 rounded-full border-3 border-white" alt="Customer">
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium">Hơn <span class="text-accent text-xl">10.000+</span></p>
+                                    <p class="text-xs text-text-soft/40">Khách hàng tin tưởng</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="relative" data-aos="fade-left" data-aos-duration="1000">
+                            <div class="aspect-square rounded-[3rem] overflow-hidden soft-glow">
+                                <img src="../assets/images/anh7.png"
+                                     alt="ELORA Store" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute -bottom-6 -left-6 bg-white/80 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-primary/20">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-accent">verified</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold text-accent uppercase tracking-widest">Chính hãng 100%</p>
+                                        <p class="text-sm font-display font-medium">Cam kết bảo hành</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission & Vision -->
+            <section class="px-6 lg:px-20 py-20 bg-primary/5">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16" data-aos="fade-up">
+                        <h2 class="text-4xl lg:text-5xl font-display mb-4">Sứ mệnh & Tầm nhìn</h2>
+                        <div class="w-24 h-1 bg-accent mx-auto"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-10 border border-primary/30" data-aos="fade-right">
+                            <div class="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mb-6">
+                                <span class="material-symbols-outlined text-3xl text-accent">psychology_alt</span>
+                            </div>
+                            <h3 class="text-2xl font-display mb-4">Sứ mệnh của chúng tôi</h3>
+                            <p class="text-text-soft/70 leading-relaxed">
+                                Mang đến cho phụ nữ Việt Nam những sản phẩm làm đẹp chất lượng cao, 
+                                an toàn và hiệu quả, được tuyển chọn kỹ lưỡng từ các thương hiệu uy tín 
+                                trên thế giới. Chúng tôi cam kết chỉ phân phối mỹ phẩm chính hãng, 
+                                có nguồn gốc xuất xứ rõ ràng, giúp khách hàng tự tin tỏa sáng với vẻ đẹp tự nhiên.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-10 border border-primary/30" data-aos="fade-left">
+                            <div class="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mb-6">
+                                <span class="material-symbols-outlined text-3xl text-accent">visibility</span>
+                            </div>
+                            <h3 class="text-2xl font-display mb-4">Tầm nhìn</h3>
+                            <p class="text-text-soft/70 leading-relaxed">
+                                Trở thành đơn vị phân phối mỹ phẩm cao cấp hàng đầu Việt Nam, 
+                                được khách hàng tin tưởng và yêu mến. Xây dựng một cộng đồng phụ nữ 
+                                hiện đại, thông thái trong việc lựa chọn và sử dụng mỹ phẩm, 
+                                hướng đến vẻ đẹp bền vững từ bên trong.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Distribution Philosophy -->
+            <section class="px-6 lg:px-20 py-20">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                        <div class="order-2 lg:order-1" data-aos="fade-right">
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="h-[1px] w-8 bg-accent"></span>
+                                <span class="text-accent font-medium tracking-[0.3em] text-[10px] uppercase">Triết lý phân phối</span>
+                            </div>
+                            <h2 class="text-4xl lg:text-5xl font-display mb-6">Chọn lọc từ những gì <span class="text-accent">tinh túy nhất</span></h2>
+                            
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                        <span class="material-symbols-outlined text-accent">verified</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-display text-xl mb-2">Chính hãng 100%</h4>
+                                        <p class="text-text-soft/70">
+                                            Tất cả sản phẩm phân phối tại ELORA đều có giấy tờ chứng nhận nguồn gốc, 
+                                            tem mác rõ ràng và được nhập khẩu trực tiếp từ nhà sản xuất.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                        <span class="material-symbols-outlined text-accent">search</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-display text-xl mb-2">Tuyển chọn kỹ lưỡng</h4>
+                                        <p class="text-text-soft/70">
+                                            Đội ngũ chuyên gia của ELORA trực tiếp nghiên cứu, trải nghiệm và đánh giá 
+                                            từng sản phẩm trước khi đưa vào phân phối, đảm bảo chất lượng tốt nhất.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                        <span class="material-symbols-outlined text-accent">handshake</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-display text-xl mb-2">Đối tác uy tín</h4>
+                                        <p class="text-text-soft/70">
+                                            Hợp tác trực tiếp với các thương hiệu mỹ phẩm hàng đầu từ Hàn Quốc, Nhật Bản, 
+                                            Pháp, Mỹ... đảm bảo nguồn hàng ổn định và chất lượng.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-1 lg:order-2 relative" data-aos="fade-left">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-4">
+                                    <div class="aspect-square rounded-3xl overflow-hidden">
+                                        <img src="../assets/images/anh9.png"
+                                             alt="Cosmetics selection" 
+                                             class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="aspect-square rounded-3xl overflow-hidden">
+                                        <img src="../assets/images/anh11.png"
+                                             alt="Quality check" 
+                                             class="w-full h-full object-cover">
+                                    </div>
+                                </div>
+                                <div class="space-y-4 pt-8">
+                                    <div class="aspect-square rounded-3xl overflow-hidden">
+                                        <img src="../assets/images/anh12.png"
+                                             alt="Premium products" 
+                                             class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="aspect-square rounded-3xl overflow-hidden">
+                                        <img src="../assets/images/anh10.png"
+                                             alt="Authentic beauty" 
+                                             class="w-full h-full object-cover">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute -top-4 -right-4 w-32 h-32 bg-accent/10 rounded-full blur-3xl"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Brand Partners -->
+            <section class="px-6 lg:px-20 py-20 bg-primary/5">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16" data-aos="fade-up">
+                        <h2 class="text-4xl lg:text-5xl font-display mb-4">Đối tác thương hiệu</h2>
+                        <p class="text-text-soft/60 max-w-2xl mx-auto">
+                            Hợp tác chiến lược với các thương hiệu mỹ phẩm hàng đầu thế giới
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8" data-aos="fade-up" data-aos-delay="200">
+                        <div class="brand-logo">
+                            <img src=" ../assets/images/loreal.png"
+                                 alt="L'Oreal" 
+                                 class="w-full h-auto opacity-50 hover:opacity-100 transition-all">
+                        </div>
+                        <div class="brand-logo">
+                            <img src=" ../assets/images/esteelauder.png"
+                                 alt="Estee Lauder" 
+                                 class="w-full h-auto opacity-50 hover:opacity-100 transition-all">
+                        </div>
+                        <div class="brand-logo">
+                            <img src=" ../assets/images/lancome.png"
+                                 alt="Lancome" 
+                                 class="w-full h-auto opacity-50 hover:opacity-100 transition-all">
+                        </div>
+                        <div class="brand-logo">
+                            <img src=" ../assets/images/shisheido.png"
+                                 alt="Shiseido" 
+                                 class="w-full h-auto opacity-50 hover:opacity-100 transition-all">
+                        </div>
+                        <div class="brand-logo">
+                            <img src=" ../assets/images/kiehls.png"
+                                 alt="Kiehl's" 
+                                 class="w-full h-auto opacity-50 hover:opacity-100 transition-all">
+                        </div>
+                        <div class="brand-logo">
+                            <img src=" ../assets/images/clarins.png"
+                                 alt="Clarins" 
+                                 class="w-full h-auto opacity-50 hover:opacity-100 transition-all">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quality Commitment -->
+            <section class="px-6 lg:px-20 py-20">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16" data-aos="fade-up">
+                        <h2 class="text-4xl lg:text-5xl font-display mb-4">Cam kết chất lượng</h2>
+                        <p class="text-text-soft/60 max-w-2xl mx-auto">
+                            Những giá trị ELORA cam kết mang đến cho khách hàng
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="commitment-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="commitment-icon">
+                                <span class="material-symbols-outlined">verified</span>
+                            </div>
+                            <h3 class="font-display text-xl mb-3">Chính hãng 100%</h3>
+                            <p class="text-text-soft/60 text-sm">
+                                Cam kết hoàn tiền 200% nếu phát hiện hàng giả, hàng nhái
+                            </p>
+                        </div>
+                        
+                        <div class="commitment-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="commitment-icon">
+                                <span class="material-symbols-outlined">assignment_turned_in</span>
+                            </div>
+                            <h3 class="font-display text-xl mb-3">Giấy tờ đầy đủ</h3>
+                            <p class="text-text-soft/60 text-sm">
+                                Có đầy đủ chứng từ nhập khẩu, hóa đơn VAT, CO, CQ
+                            </p>
+                        </div>
+                        
+                        <div class="commitment-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="commitment-icon">
+                                <span class="material-symbols-outlined">autorenew</span>
+                            </div>
+                            <h3 class="font-display text-xl mb-3">Đổi trả dễ dàng</h3>
+                            <p class="text-text-soft/60 text-sm">
+                                Đổi trả trong vòng 30 ngày nếu sản phẩm có lỗi từ nhà sản xuất
+                            </p>
+                        </div>
+                        
+                        <div class="commitment-card" data-aos="fade-up" data-aos-delay="400">
+                            <div class="commitment-icon">
+                                <span class="material-symbols-outlined">support_agent</span>
+                            </div>
+                            <h3 class="font-display text-xl mb-3">Tư vấn chuyên sâu</h3>
+                            <p class="text-text-soft/60 text-sm">
+                                Đội ngũ chuyên gia giàu kinh nghiệm tư vấn 24/7
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Selection Process -->
+            <section class="px-6 lg:px-20 py-20 bg-primary/5">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16" data-aos="fade-up">
+                        <h2 class="text-4xl lg:text-5xl font-display mb-4">Quy trình chọn lọc</h2>
+                        <p class="text-text-soft/60 max-w-2xl mx-auto">
+                            Cách ELORA tuyển chọn những sản phẩm tốt nhất cho khách hàng
+                        </p>
+                    </div>
+                    
+                    <div class="relative">
+                        <!-- Timeline line -->
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-accent/20 hidden lg:block"></div>
+                        
+                        <div class="space-y-12">
+                            <!-- Step 1 -->
+                            <div class="relative flex flex-col lg:flex-row items-center gap-8" data-aos="fade-right">
+                                <div class="lg:w-1/2 lg:text-right">
+                                    <h3 class="text-2xl font-display mb-3">1. Nghiên cứu thị trường</h3>
+                                    <p class="text-text-soft/60">
+                                        Đội ngũ ELORA liên tục cập nhật xu hướng làm đẹp mới nhất 
+                                        và nghiên cứu nhu cầu thực tế của khách hàng Việt Nam.
+                                    </p>
+                                </div>
+                                <div class="step-number">1</div>
+                                <div class="lg:w-1/2"></div>
+                            </div>
+                            
+                            <!-- Step 2 -->
+                            <div class="relative flex flex-col lg:flex-row items-center gap-8" data-aos="fade-left">
+                                <div class="lg:w-1/2"></div>
+                                <div class="step-number">2</div>
+                                <div class="lg:w-1/2">
+                                    <h3 class="text-2xl font-display mb-3">2. Đánh giá thương hiệu</h3>
+                                    <p class="text-text-soft/60">
+                                        Kiểm tra kỹ lưỡng uy tín, lịch sử hoạt động và các chứng nhận 
+                                        quốc tế của thương hiệu trước khi hợp tác.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 3 -->
+                            <div class="relative flex flex-col lg:flex-row items-center gap-8" data-aos="fade-right">
+                                <div class="lg:w-1/2 lg:text-right">
+                                    <h3 class="text-2xl font-display mb-3">3. Kiểm định chất lượng</h3>
+                                    <p class="text-text-soft/60">
+                                        Mỗi lô hàng đều được kiểm tra nghiêm ngặt về tem nhãn, 
+                                        hạn sử dụng và chất lượng sản phẩm trước khi nhập kho.
+                                    </p>
+                                </div>
+                                <div class="step-number">3</div>
+                                <div class="lg:w-1/2"></div>
+                            </div>
+                            
+                            <!-- Step 4 -->
+                            <div class="relative flex flex-col lg:flex-row items-center gap-8" data-aos="fade-left">
+                                <div class="lg:w-1/2"></div>
+                                <div class="step-number">4</div>
+                                <div class="lg:w-1/2">
+                                    <h3 class="text-2xl font-display mb-3">4. Trải nghiệm thực tế</h3>
+                                    <p class="text-text-soft/60">
+                                        Đội ngũ chuyên gia trực tiếp trải nghiệm và đánh giá sản phẩm 
+                                        trước khi đưa vào phân phối chính thức.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 5 -->
+                            <div class="relative flex flex-col lg:flex-row items-center gap-8" data-aos="fade-right">
+                                <div class="lg:w-1/2 lg:text-right">
+                                    <h3 class="text-2xl font-display mb-3">5. Feedback khách hàng</h3>
+                                    <p class="text-text-soft/60">
+                                        Liên tục thu thập và phân tích phản hồi từ khách hàng 
+                                        để cải thiện chất lượng sản phẩm và dịch vụ.
+                                    </p>
+                                </div>
+                                <div class="step-number">5</div>
+                                <div class="lg:w-1/2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="px-6 lg:px-20 py-20">
+                <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+                    <h2 class="text-4xl lg:text-5xl font-display mb-6">Trở thành đối tác của ELORA</h2>
+                    <p class="text-lg text-text-soft/70 mb-8">
+                        Hợp tác cùng chúng tôi để mang những sản phẩm làm đẹp chất lượng 
+                        đến với người tiêu dùng Việt Nam.
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button class="border border-accent/30 hover:bg-primary/20 text-text-soft font-medium px-10 py-4 rounded-full transition-all text-xs tracking-[0.2em] uppercase">
+                            Liên hệ hợp tác
+                        </button>
+                        <button class="border border-accent/30 hover:bg-primary/20 text-text-soft font-medium px-10 py-4 rounded-full transition-all text-xs tracking-[0.2em] uppercase">
+                            Trải nghiệm sản phẩm
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-[#2D2124] text-white/90 py-24 px-6 lg:px-20 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+            
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+                    <!-- Brand Info -->
+                    <div class="space-y-8">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                            <h2 class="text-3xl font-display tracking-[0.1em]">ELORA</h2>
+                        </div>
+                        <p class="text-white/60 text-sm leading-relaxed font-light">
+                            Phân phối mỹ phẩm chính hãng, đồng hành cùng vẻ đẹp tự nhiên của bạn.
+                        </p>
+                        <div class="flex gap-5">
+                            <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-500" href="#">
+                                <span class="material-symbols-outlined text-lg">language</span>
+                            </a>
+                            <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-500" href="#">
+                                <span class="material-symbols-outlined text-lg">photo_camera</span>
+                            </a>
+                            <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-500" href="#">
+                                <span class="material-symbols-outlined text-lg">play_circle</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-medium mb-3 tracking-[0.2em] uppercase text-[10px] text-accent">Liên hệ</h4>
+                            <p class="text-white/50 text-[13px] font-light">Email: hello@elora.vn</p>
+                            <p class="text-white/50 text-[13px] font-light">Hotline: 1900 1234</p>
+                            <p class="text-white/50 text-[13px] font-light">Địa chỉ: 123 Văn Quán, Hà Đông, TP. Hà Nội</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium mb-3 tracking-[0.2em] uppercase text-[10px] text-accent">Giờ làm việc</h4>
+                            <p class="text-white/50 text-[13px] font-light">Thứ 2 - Thứ 6: 8:30 - 18:30</p>
+                            <p class="text-white/50 text-[13px] font-light">Thứ 7: 9:00 - 17:00</p>
+                        </div>
+                    </div>
+
+                    <!-- Support -->
+                    <div>
+                        <h4 class="font-medium mb-8 tracking-[0.2em] uppercase text-[10px] text-accent">Hỗ trợ</h4>
+                        <ul class="space-y-5 text-[13px] font-light text-white/50">
+                            <li><a class="hover:text-accent transition-colors" href="#">Chăm sóc khách hàng</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="#">Vận chuyển & Đổi trả</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="../gioi-thieu/gioi-thieu.html">Giới thiệu</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="../lien-he/lien-he.html">Liên hệ</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="font-medium mb-3 tracking-[0.2em] uppercase text-[10px] text-accent">Nhận thông tin</h4>
+                            <p class="text-white/50 text-[13px] font-light">Đăng ký để nhận thông tin về sản phẩm mới, ưu đãi và bí quyết chăm sóc da từ Elora.</p>
+                        </div>
+                        <form class="space-y-4" id="newsletterForm">
+                            <div class="relative">
+                                <input class="bg-white/5 border-b border-white/20 border-t-0 border-x-0 rounded-none w-full px-0 py-3 text-sm focus:ring-0 focus:border-accent text-white placeholder:text-white/20" 
+                                       placeholder="Email của bạn" 
+                                       type="email"
+                                       id="newsletterEmail"
+                                       required>
+                            </div>
+                            <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white font-medium py-4 rounded-full text-[10px] tracking-[0.3em] uppercase transition-all shadow-lg shadow-black/20">
+                                Đăng ký
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] text-white/30 uppercase tracking-[0.3em]">
+                    <p>© 2026 ELORA BEAUTY. Nâng niu vẻ đẹp tự nhiên.</p>
+                    <div class="flex gap-8">
+                        <a class="hover:text-white transition-colors" href="#">Chính sách</a>
+                        <a class="hover:text-white transition-colors" href="#">Điều khoản</a>
+                        <a class="hover:text-white transition-colors" href="#">Cookie</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="gioi-thieu.js"></script>
+</body>
+</html>

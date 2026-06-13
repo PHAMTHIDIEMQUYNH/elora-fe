@@ -1,0 +1,187 @@
+/* ===== ELORA - Giới Thiệu Styles ===== */
+
+/* Brand Logo Animation */
+.brand-logo {
+    @apply p-6 bg-white/60 backdrop-blur-sm rounded-2xl border border-primary/30 flex items-center justify-center;
+    transition: all 0.3s ease;
+}
+
+.brand-logo:hover {
+    @apply shadow-lg border-accent/50;
+    transform: translateY(-5px);
+}
+
+/* Commitment Cards */
+.commitment-card {
+    @apply bg-white/60 backdrop-blur-sm rounded-2xl p-8 border border-primary/30 text-center;
+    transition: all 0.3s ease;
+}
+
+.commitment-card:hover {
+    @apply shadow-xl border-accent/30;
+    transform: translateY(-5px);
+}
+
+.commitment-icon {
+    @apply w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-5;
+}
+
+.commitment-icon span {
+    @apply text-3xl text-accent;
+}
+
+/* Timeline Steps */
+.step-number {
+    @apply w-16 h-16 rounded-full bg-accent text-white flex items-center justify-center text-2xl font-display font-bold z-10;
+    box-shadow: 0 0 0 4px rgba(248, 187, 208, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 4px rgba(248, 187, 208, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(248, 187, 208, 0.1);
+    }
+}
+
+/* Team Cards */
+.team-card {
+    @apply text-center;
+}
+
+.team-image {
+    @apply w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-accent/20;
+    transition: all 0.3s ease;
+}
+
+.team-card:hover .team-image {
+    @apply border-accent;
+    transform: scale(1.05);
+}
+
+.team-image img {
+    @apply w-full h-full object-cover;
+}
+
+/* Stats Section */
+.stats-item {
+    @apply text-center;
+}
+
+.stats-number {
+    @apply text-5xl font-display mb-2;
+    background: linear-gradient(135deg, #fff, #fce4ec);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Parallax Effect */
+.parallax-section {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Custom Animations */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Counter Animation */
+.counter-number {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive Timeline */
+@media (max-width: 1024px) {
+    .step-number {
+        @apply mx-auto;
+    }
+    
+    .timeline-line {
+        display: none;
+    }
+}
+
+/* Hover Effects */
+.hover-scale {
+    transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(135deg, #f8bbd0, #e5b9b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Decorative Elements */
+.decorative-line {
+    @apply w-24 h-1 bg-accent mx-auto;
+}
+
+.decorative-dots {
+    background-image: radial-gradient(#f8bbd0 2px, transparent 2px);
+    background-size: 20px 20px;
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.shimmer {
+    background: linear-gradient(90deg, #fce4ec 25%, #f8bbd0 50%, #fce4ec 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .commitment-card {
+        @apply p-6;
+    }
+    
+    .team-image {
+        @apply w-40 h-40;
+    }
+    
+    .step-number {
+        @apply w-12 h-12 text-lg;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .team-card {
+        break-inside: avoid;
+    }
+    
+    .brand-logo {
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+}

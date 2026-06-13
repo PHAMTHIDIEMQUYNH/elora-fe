@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELORA | Cài đặt hệ thống</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Custom CSS - ĐÃ SỬA ĐÚNG -->
+    <link rel="stylesheet" href="../../css/adminchung.css">
+    <link rel="stylesheet" href="../admin.css">
+</head>
+<body class="font-body text-text-soft antialiased bg-background-light">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                <h1 class="text-2xl font-display font-medium tracking-[0.15em] text-text-soft">ELORA</h1>
+                <span class="text-xs text-accent/60 font-light ml-auto"></span>
+            </div>
+            
+            <nav class="admin-nav">
+                <ul>
+                    <li>
+                        <a href="../dashboard/dashboard.html">
+                            <span class="material-symbols-outlined">dashboard</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../sanpham/san-pham.html">
+                            <span class="material-symbols-outlined">inventory_2</span>
+                            <span>Sản phẩm</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../donhang/don-hang.html">
+                            <span class="material-symbols-outlined">shopping_bag</span>
+                            <span>Đơn hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../khachhang/khach-hang.html">
+                            <span class="material-symbols-outlined">group</span>
+                            <span>Khách hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../magiamgia/ma-giam-gia.html">
+                            <span class="material-symbols-outlined">local_offer</span>
+                            <span>Mã giảm giá</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="cai-dat.html">
+                            <span class="material-symbols-outlined">settings</span>
+                            <span>Cài đặt</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="admin-support">
+                <div class="support-card">
+                    <span class="material-symbols-outlined text-accent">support_agent</span>
+                    <div>
+                        <p class="font-medium text-sm">Hỗ trợ 24/7</p>
+                        <p class="text-xs text-text-soft/40">Liên hệ ngay</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div class="search-box">
+                    <span class="material-symbols-outlined text-accent">search</span>
+                    <input type="text" id="searchSettings" placeholder="Tìm kiếm cài đặt...">
+                </div>
+                
+                <div class="admin-user">
+                    <button class="notification-btn">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="notification-btn">
+                        <span class="material-symbols-outlined">mail</span>
+                        <span class="notification-badge">5</span>
+                    </button>
+                    
+                    <!-- Avatar với dropdown -->
+                    <div class="admin-avatar-container">
+                        <div class="admin-avatar" id="adminAvatarBtn">
+                            <span>AD</span>
+                        </div>
+                        
+                        <!-- Dropdown menu -->
+                        <div class="admin-dropdown hidden" id="adminDropdown">
+                            <div class="dropdown-header">
+                                <div class="dropdown-avatar">AD</div>
+                                <div class="dropdown-info">
+                                    <p class="dropdown-name">Admin</p>
+                                    <p class="dropdown-email">admin@elora.vn</p>
+                                </div>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item text-red-500" id="logoutBtn">
+                                    <span class="material-symbols-outlined">logout</span>
+                                    <span>Đăng xuất</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Title -->
+            <div class="page-header" style="margin-bottom: 2rem;">
+                <h2 class="page-title">
+                    <span class="material-symbols-outlined text-accent" style="font-size: 2rem;">settings</span>
+                    Cài đặt hệ thống
+                </h2>
+            </div>
+
+            <!-- Settings Grid -->
+            <div class="settings-grid">
+                <!-- Thông tin cửa hàng -->
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <i class="fas fa-store"></i>
+                        <h3>Thông tin cửa hàng</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Tên cửa hàng</label>
+                        <input type="text" class="form-control" value="ELORA - Mỹ phẩm thuần khiết">
+                    </div>
+                    <div class="form-group">
+                        <label>Email liên hệ</label>
+                        <input type="email" class="form-control" value="hello@elora.vn">
+                    </div>
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="text" class="form-control" value="1900 1234">
+                    </div>
+                    <div class="form-group">
+                        <label>Địa chỉ</label>
+                        <input type="text" class="form-control" value="123 Văn Quán, Hà Đông, Hà Nội">
+                    </div>
+                </div>
+
+                <!-- Giao diện & Hiển thị -->
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3>Giao diện & Hiển thị</h3>
+                    </div>
+                    <div class="toggle-item">
+                        <label>Chế độ tối (Dark mode)</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="darkMode">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item">
+                        <label>Hiển thị thông báo</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifications" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>Ngôn ngữ</label>
+                        <select class="form-control">
+                            <option value="vi" selected>Tiếng Việt</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Múi giờ</label>
+                        <select class="form-control">
+                            <option value="+7" selected>GMT+7 (Việt Nam)</option>
+                            <option value="+8">GMT+8</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tài khoản & Bảo mật -->
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <i class="fas fa-lock"></i>
+                        <h3>Tài khoản & Bảo mật</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Email quản trị</label>
+                        <input type="email" class="form-control" value="admin@elora.vn">
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu hiện tại</label>
+                        <input type="password" class="form-control" placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu mới</label>
+                        <input type="password" class="form-control" placeholder="Nhập mật khẩu mới">
+                    </div>
+                    <div class="form-group">
+                        <label>Xác nhận mật khẩu</label>
+                        <input type="password" class="form-control" placeholder="Nhập lại mật khẩu">
+                    </div>
+                </div>
+
+                <!-- Thanh toán & Vận chuyển -->
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <i class="fas fa-truck"></i>
+                        <h3>Thanh toán & Vận chuyển</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Phương thức thanh toán</label>
+                        <select class="form-control">
+                            <option>Tiền mặt khi nhận hàng (COD)</option>
+                            <option selected>Chuyển khoản ngân hàng</option>
+                            <option>Ví điện tử (Momo, VNPay)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Phí vận chuyển mặc định</label>
+                        <input type="text" class="form-control" value="30.000đ">
+                    </div>
+                    <div class="form-group">
+                        <label>Đơn vị vận chuyển</label>
+                        <input type="text" class="form-control" value="Giao hàng nhanh, VNPost">
+                    </div>
+                    <div class="toggle-item">
+                        <label>Miễn phí vận chuyển cho đơn trên</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="freeShip" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" value="500.000đ" placeholder="Giá trị đơn tối thiểu">
+                    </div>
+                </div>
+
+                <!-- Email & Thông báo (full width) -->
+                <div class="setting-card full-width">
+                    <div class="setting-header">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email & Thông báo</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email gửi thông báo</label>
+                            <input type="email" class="form-control" value="noreply@elora.vn">
+                        </div>
+                        <div class="form-group">
+                            <label>Tên người gửi</label>
+                            <input type="text" class="form-control" value="ELORA Shop">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>SMTP Server</label>
+                            <input type="text" class="form-control" value="smtp.gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Port</label>
+                            <input type="text" class="form-control" value="587">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email nhận thông báo đơn hàng mới</label>
+                        <input type="email" class="form-control" value="orders@elora.vn">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div style="text-align: right; margin: 2rem 0 3rem;">
+                <button class="btn-save" id="saveSettingsBtn">
+                    <span class="material-symbols-outlined">save</span>
+                    Lưu thay đổi
+                </button>
+            </div>
+
+            <!-- Footer -->
+            <footer class="admin-footer">
+                <div class="footer-content">
+                    <div class="footer-col">
+                        <h5>🌸 ELORA</h5>
+                        <p>Phân phối mỹ phẩm chính hãng, đồng hành cùng vẻ đẹp tự nhiên của bạn.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h5>Liên hệ</h5>
+                        <ul>
+                            <li><i class="fas fa-envelope"></i> hello@elora.vn</li>
+                            <li><i class="fas fa-phone-alt"></i> 1900 1234</li>
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Văn Quán, Hà Đông, HN</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h5>Hỗ trợ</h5>
+                        <ul>
+                            <li><a href="#">Chăm sóc khách hàng</a></li>
+                            <li><a href="#">Vận chuyển & Đổi trả</a></li>
+                            <li><a href="../../gioi-thieu/gioi-thieu.html">Giới thiệu</a></li>
+                            <li><a href="../../lien-he/lien-he.html">Liên hệ</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h5>Nhận thông tin</h5>
+                        <p>Đăng ký để nhận ưu đãi và bí quyết chăm sóc da.</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Email của bạn" id="newsletterEmail">
+                            <button id="newsletterBtn">ĐK</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>© 2026 ELORA BEAUTY. Nâng niu vẻ đẹp tự nhiên.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="settings-modal hidden" id="successModal">
+        <div class="settings-modal-content">
+            <div class="modal-header">
+                <h3>Thành công!</h3>
+                <button class="modal-close" onclick="closeSuccessModal()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body" style="text-align: center; padding: 2rem;">
+                <div style="width: 80px; height: 80px; background: #daf4e5; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                    <span class="material-symbols-outlined" style="font-size: 3rem; color: #2b7a4b;">check_circle</span>
+                </div>
+                <p style="font-size: 1.1rem; color: var(--text-soft);">Cài đặt đã được lưu thành công!</p>
+            </div>
+            <div class="modal-footer" style="justify-content: center;">
+                <button class="modal-btn save-btn" onclick="closeSuccessModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript - ĐÃ SỬA ĐÚNG -->
+    <script src="../../js/main.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="cai-dat.js"></script>
+</body>
+</html>

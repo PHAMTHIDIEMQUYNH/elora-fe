@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Chống cache -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <title>ELORA | Đăng Ký</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Link file CSS -->
+    <link rel="stylesheet" href="auths.css">
+
+    <style>
+        .auth-title {
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="ethereal-bg">
+
+    <div class="auth-card animate-fadeIn">
+        <!-- Logo -->
+        <div class="auth-logo">
+            <span class="material-symbols-outlined" style="color: #ec8fc1; font-size: 2.5rem;">local_florist</span>
+            <h1 style="font-family: 'Cormorant Garamond', serif; letter-spacing: 0.3em;">ELORA</h1>
+            <p style="font-size: 8px; letter-spacing: 0.4em; color: #fa5bb0; font-weight: 700; text-transform: uppercase; margin-top: -5px;">Botanic Beauty</p>
+        </div>
+
+        <h2 class="auth-title">Đăng ký thành viên</h2>
+
+        <!-- Form Đăng ký -->
+        <form id="registerForm" onsubmit="handleRegister(event)">
+            <div class="input-group">
+                <label>Họ và tên</label>
+                <input type="text" id="reg_fullName" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="reg_email" placeholder="email@gmail.com" required>
+            </div>
+            <div class="input-group">
+                <label>Tên đăng nhập</label>
+                <input type="text" id="reg_username" placeholder="username" required>
+            </div>
+            <div class="input-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="reg_password" placeholder="••••••••" required>
+            </div>
+          <div style="display: flex; align-items: center; gap: 10px; margin: 15px 0 20px;">
+    <input type="checkbox" id="terms" required style="width: 18px; height: 18px; accent-color: #ff1493; margin: 0;">
+    <label for="terms" style="font-size: 13px; color: #666; margin: 0; line-height: 1.2;">Tôi đồng ý với điều khoản dịch vụ</label>
+</div>
+            <button type="submit" class="btn-auth shadow-lg">Tạo tài khoản</button>
+        </form>
+
+        <p style="margin-top: 2.5rem; font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 0.1em;">
+            Đã có tài khoản? <a href="dang-nhap.html" style="color: #ff1493; font-weight: 700; text-decoration: none;">Đăng nhập</a>
+        </p>
+    </div>
+
+    <!-- Popup Thông báo -->
+    <div id="notificationPopup" class="modal-overlay hidden">
+        <div class="modal-card animate-fadeIn">
+            <span id="notiIcon" class="material-symbols-outlined" style="font-size: 4rem; color: #ff1493; margin-bottom: 1rem;">check_circle</span>
+            <h3 id="notiTitle" class="auth-title" style="font-size: 1.8rem; margin-bottom: 0.5rem;">Thông báo</h3>
+            <p id="notiMessage" style="font-size: 14px; color: #666; margin-bottom: 2.5rem;"></p>
+            <button onclick="closeNotification()" class="btn-auth" style="width: auto; padding: 12px 45px;">Xác nhận</button>
+        </div>
+    </div>
+    <!-- Popup thông báo đẹp -->
+<div id="authPopup" class="modal-overlay hidden">
+    <div class="modal-card animate-fadeIn" style="max-width: 400px; text-align: center;">
+        <span id="popupIcon" class="material-symbols-outlined" style="font-size: 5rem; color: #10b981; margin-bottom: 1rem;">check_circle</span>
+        <h3 id="popupTitle" class="auth-title" style="font-size: 2rem; margin-bottom: 1rem;">Thành công</h3>
+        <p id="popupMessage" style="font-size: 14px; color: #666; margin-bottom: 2rem; line-height: 1.6;">Nội dung thông báo</p>
+        <button onclick="closeAuthPopup()" class="btn-auth" style="width: auto; padding: 12px 40px;">Xác nhận</button>
+    </div>
+</div>
+
+    <!-- Script: file chung trước, file logic sau -->
+    <script src="../js/auth.js?v=1.0.0"></script>
+    <script src="elora-auth-logic.js?v=1.0.0"></script>
+</body>
+</html>

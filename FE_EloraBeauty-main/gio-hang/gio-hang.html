@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELORA | Giỏ Hàng - Mỹ Phẩm Botanic Cao Cấp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/chung.css">
+    <link rel="stylesheet" href="gio-hang.css">
+</head>
+<body class="font-body text-text-soft antialiased ethereal-bg overflow-x-hidden">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/60 backdrop-blur-xl border-b border-primary/30 px-6 lg:px-20 py-5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a class="flex items-center gap-2 group" href="../trang-chu/trang-chu.html">
+                <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                <h1 class="text-3xl font-display font-medium tracking-[0.15em] text-text-soft">ELORA</h1>
+            </a>
+            <div class="flex items-center gap-4">
+                <div id="userNameDisplay" class="hidden md:block text-sm font-medium">Đang tải...</div>
+                <button class="p-2 hover:bg-primary/30 rounded-full relative">
+                    <span class="material-symbols-outlined text-text-soft">shopping_basket</span>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full" id="cartNotification"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- Page Header -->
+        <section class="relative px-6 lg:px-20 py-16 text-center overflow-hidden">
+            <div class="max-w-7xl mx-auto relative z-10">
+                <span class="text-accent font-medium tracking-[0.3em] text-[10px] uppercase block mb-4">Giỏ hàng</span>
+                <h1 class="text-6xl font-display text-text-soft mb-6">Giỏ hàng <span class="font-script text-accent">của bạn</span></h1>
+                <p class="text-lg font-light text-text-soft/70 max-w-2xl mx-auto" id="cartStatus">Đang tải dữ liệu giỏ hàng...</p>
+            </div>
+        </section>
+
+        <section class="px-6 lg:px-20 pb-24">
+            <div class="max-w-7xl mx-auto">
+                <div id="loadingState" class="text-center py-20"><div class="loading-spinner mx-auto mb-4"></div></div>
+
+                <div class="hidden text-center py-20" id="emptyCartState">
+                    <span class="material-symbols-outlined text-8xl text-accent/20">shopping_cart</span>
+                    <h3 class="text-3xl font-display mt-4">Giỏ hàng trống</h3>
+                    <a href="../danh-sach-san-pham/danh-sach-san-pham.html" class="inline-block mt-8 bg-accent text-white px-10 py-4 rounded-full text-xs uppercase tracking-widest">Tiếp tục mua sắm</a>
+                </div>
+
+                <!-- Giỏ hàng chính -->
+                <div class="hidden" id="cartWithItems">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2">
+                            <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-8 border border-primary/30 shadow-sm">
+                                <!-- THÊM CHECKBOX CHỌN TẤT CẢ -->
+                                <div class="flex items-center gap-3 pb-4 border-b border-primary/10 mb-2">
+                                    <input type="checkbox" id="selectAll" class="w-4 h-4 text-accent rounded border-gray-300 focus:ring-accent" onclick="toggleAll(this)">
+                                    <label for="selectAll" class="text-[11px] uppercase tracking-widest font-bold text-text-soft/60">Chọn tất cả</label>
+                                </div>
+
+                                <div id="cartItemsContainer" class="divide-y divide-primary/10">
+                                    <!-- Dữ liệu động từ Backend đổ vào đây -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tổng kết đơn hàng -->
+                        <div class="lg:col-span-1">
+                            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 border border-primary/30 sticky top-28 shadow-sm">
+                                <h3 class="font-display text-2xl mb-8">Tổng đơn hàng</h3>
+                                <div class="space-y-4 mb-8">
+                                    <div class="flex justify-between text-sm"><span>Tạm tính</span><span id="subtotal">0₫</span></div>
+                                    <div class="flex justify-between text-sm"><span>Phí vận chuyển</span><span id="shippingFee">30.000₫</span></div>
+                                    <div class="flex justify-between text-sm text-accent font-bold" id="discountRow"><span>Giảm giá</span><span id="discount">-0₫</span></div>
+                                    <div class="border-t border-primary/20 pt-6 flex justify-between items-end">
+                                        <span class="font-display text-lg">Tổng cộng</span>
+                                        <span class="font-display text-3xl text-accent" id="total">0₫</span>
+                                    </div>
+                                </div>
+                                <button id="checkoutBtn" class="w-full bg-[#fbcfe8] hover:bg-[#f9a8d4] text-[#2D2124] font-bold py-5 rounded-full text-xs uppercase tracking-widest transition-all shadow-lg">Tiến hành thanh toán</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#2D2124] text-white/90 py-16 text-center">
+        <h2 class="text-3xl font-display tracking-[0.2em] mb-4">ELORA</h2>
+        <p class="text-white/20 text-[9px] uppercase tracking-[0.4em]">© 2026 ELORA BOTANIC BEAUTY.</p>
+    </footer>
+
+    <script src="gio-hang.js"></script>
+</body>
+</html>

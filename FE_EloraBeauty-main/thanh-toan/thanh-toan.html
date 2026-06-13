@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELORA | Thanh Toán</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/chung.css">
+    <link rel="stylesheet" href="thanh-toan.css">
+    <style>
+        .fill-1 { font-variation-settings: 'FILL' 1; }
+        .custom-scrollbar::-webkit-scrollbar { width: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 10px; }
+        
+        .coupon-item {
+            transition: all 0.2s ease;
+            border: 1px dashed #f9a8d4;
+        }
+        .coupon-item:hover:not(.opacity-40) {
+            background-color: #fff1f2;
+            border-color: #ff1493;
+            border-style: solid;
+        }
+        .coupon-item.selected {
+            border-color: #ff1493;
+            border-style: solid;
+            background-color: #fdf2f8;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        .animate-slideInRight {
+            animation: slideInRight 0.3s ease-out;
+        }
+        .notification-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="font-body text-text-soft antialiased ethereal-bg overflow-x-hidden">
+    <div class="flex min-h-screen flex-col botanical-pattern">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 bg-white/60 backdrop-blur-xl border-b border-primary/30 px-6 lg:px-20 py-5">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <a class="flex items-center gap-2" href="../trang-chu/trang-chu.html">
+                    <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                    <h1 class="text-3xl font-display font-medium tracking-[0.15em] uppercase">ELORA</h1>
+                </a>
+                <div class="flex items-center gap-4">
+                    <div id="userNameDisplay" class="text-sm font-medium">...</div>
+                    <button class="p-2 hover:bg-primary/30 rounded-full relative" onclick="window.location.href='../gio-hang/gio-hang.html'">
+                        <span class="material-symbols-outlined text-text-soft">shopping_basket</span>
+                        <span id="cartNotification" class="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full hidden"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1">
+            <section class="px-6 lg:px-20 py-12">
+                <div class="max-w-7xl mx-auto">
+                    <form id="checkoutForm">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            
+                            <!-- CỘT TRÁI: THÔNG TIN VẬN CHUYỂN & THANH TOÁN -->
+                            <div class="lg:col-span-2 space-y-8">
+                                <!-- 1. Thông tin giao hàng (ĐÃ THÊM NÚT THAY ĐỔI) -->
+                                <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-6 border border-primary/30 shadow-sm">
+                                    <div class="flex items-center gap-4">
+                                        <span class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-accent">person</span>
+                                        </span>
+                                        <div class="flex-1">
+                                            <h3 class="font-display text-lg">Thông tin giao hàng</h3>
+                                            <p class="text-[11px] text-text-soft/60" id="shippingSummary">Đang tải...</p>
+                                        </div>
+                                        <!-- NÚT THAY ĐỔI ĐỊA CHỈ -->
+                                        <button type="button" onclick="openAddressModal()" class="text-[10px] uppercase font-bold text-accent hover:underline">Thay đổi</button>
+                                    </div>
+                                </div>
+
+                                <!-- 2. Phương thức thanh toán -->
+                                <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-8 border border-primary/30 shadow-sm">
+                                    <h3 class="text-xl font-display mb-6 flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
+                                            <span class="material-symbols-outlined text-accent text-sm">payments</span>
+                                        </span>
+                                        Phương thức thanh toán
+                                    </h3>
+                                    <div class="space-y-3">
+                                        <!-- COD -->
+                                        <label class="flex items-center justify-between p-5 border-2 rounded-2xl cursor-pointer transition-all hover:bg-pink-50/20">
+                                            <div class="flex items-center gap-4">
+                                                <input type="radio" name="paymentMethod" value="COD" checked class="w-4 h-4 text-accent border-gray-300">
+                                                <span class="text-xs font-bold uppercase tracking-widest">Thanh toán khi nhận hàng (COD)</span>
+                                            </div>
+                                            <span class="material-symbols-outlined text-text-soft/20">payments</span>
+                                        </label>
+                                        
+                                        <!-- VNPAY -->
+                                        <label class="flex items-center justify-between p-5 border-2 rounded-2xl cursor-pointer transition-all hover:bg-pink-50/20">
+                                            <div class="flex items-center gap-4">
+                                                <input type="radio" name="paymentMethod" value="VNPAY" class="w-4 h-4 text-accent border-gray-300">
+                                                <span class="text-xs font-bold uppercase tracking-widest">Thanh toán VNPAY (ATM/QR Code)</span>
+                                            </div>
+                                            <span class="text-[10px] font-bold bg-blue-500 text-white px-3 py-1.5 rounded-full">VNPAY</span>
+                                        </label>
+                                        
+                                        <!-- MoMo -->
+                                        <label class="flex items-center justify-between p-5 border-2 rounded-2xl cursor-pointer transition-all hover:bg-pink-50/20">
+                                            <div class="flex items-center gap-4">
+                                                <input type="radio" name="paymentMethod" value="MOMO" class="w-4 h-4 text-accent border-gray-300">
+                                                <span class="text-xs font-bold uppercase tracking-widest">Ví Điện Tử MoMo</span>
+                                            </div>
+                                            <span class="text-[10px] font-bold bg-pink-500 text-white px-3 py-1.5 rounded-full">MOMO</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                
+                            <div class="lg:col-span-1">
+                                <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 border border-primary/30 shadow-xl sticky top-28">
+                                    <h3 class="text-2xl font-display mb-8 italic">Hóa đơn</h3>
+                                    
+                                    <!-- Danh sách sản phẩm -->
+                                    <div id="checkoutProductList" class="space-y-5 mb-8 max-h-60 overflow-y-auto pr-2 custom-scrollbar"></div>
+
+                                    <!-- Tổng tiền -->
+                                    <div class="space-y-4 pt-6 border-t border-primary/10">
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-text-soft/50 uppercase tracking-widest">Tạm tính</span>
+                                            <span id="subtotal">0₫</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-text-soft/50 uppercase tracking-widest">Phí vận chuyển</span>
+                                            <span id="shippingFee">30.000₫</span>
+                                        </div>
+                                        <div id="discountRow" class="flex justify-between text-xs text-accent font-bold hidden">
+                                            <span>Giảm giá</span>
+                                            <span id="discount">-0₫</span>
+                                        </div>
+                                        <div class="flex justify-between items-center pt-4 border-t border-primary/10">
+                                            <span class="font-display text-lg">Tổng thanh toán</span>
+                                            <span class="font-display text-2xl text-accent" id="totalAmount">0₫</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- KHU VỰC VOUCHER -->
+                                    <div class="mt-6 border-t border-primary/10 pt-6">
+                                        <button type="button" id="toggleVoucherBtn" class="w-full flex items-center justify-between">
+                                            <div class="flex items-center gap-2">
+                                                <span class="material-symbols-outlined text-accent">local_offer</span>
+                                                <span class="text-xs uppercase tracking-widest font-bold">Voucher</span>
+                                                <span class="text-[9px] bg-pink-100 text-accent px-2 py-0.5 rounded-full" id="voucherCount">0 mã</span>
+                                            </div>
+                                            <span class="material-symbols-outlined transition-transform duration-300" id="voucherArrow">expand_more</span>
+                                        </button>
+                                        
+                                        <!-- Dropdown voucher -->
+                                        <div id="voucherDropdown" class="mt-4 hidden">
+                                            <div id="availableCouponsList" class="space-y-2 max-h-60 overflow-y-auto pr-2 custom-scrollbar"></div>
+                                            
+                                            <!-- Nhập mã khác -->
+                                            <div class="flex gap-2 mt-4">
+                                                <input type="text" id="couponInput" placeholder="Nhập mã khác" class="flex-1 text-[11px] border border-primary/20 rounded-full px-4 py-2 focus:border-accent outline-none">
+                                                <button type="button" onclick="applyCouponManual()" class="bg-[#2D2124] text-white px-4 py-2 rounded-full text-[10px] font-bold uppercase whitespace-nowrap hover:bg-[#3d2e30] transition-all">Áp dụng</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Nút đặt hàng -->
+                                    <button type="button" id="btnPlaceOrder" class="w-full bg-[#fbcfe8] hover:bg-[#f9a8d4] text-[#2D2124] font-bold py-5 rounded-full text-[11px] uppercase tracking-[0.3em] mt-8 shadow-lg transition-all">
+                                        Xác nhận đặt hàng
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-[#2D2124] text-white/90 py-12 text-center mt-12">
+            <h2 class="text-2xl font-display tracking-[0.2em] mb-2 uppercase">ELORA</h2>
+            <p class="text-white/20 text-[8px] uppercase tracking-[0.4em]">© 2026 ELORA BOTANIC BEAUTY.</p>
+        </footer>
+    </div>
+
+    <!-- MODAL CHỌN/THÊM ĐỊA CHỈ  -->
+    <div id="addressModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-[2.5rem] max-w-xl w-full max-h-[80vh] overflow-y-auto p-8 animate-fadeIn border border-primary/20 shadow-2xl">
+            <div class="flex justify-between items-center mb-6 border-b border-primary/10 pb-4">
+                <h3 class="font-display text-2xl text-[#2D2124]">Địa chỉ giao hàng</h3>
+                <button onclick="toggleAddressModal(false)" class="material-symbols-outlined text-gray-300 hover:text-accent transition-colors">close</button>
+            </div>
+
+            <!-- Danh sách địa chỉ đã có -->
+            <div id="addressListContainer" class="space-y-4 max-h-60 overflow-y-auto pr-2 custom-scrollbar mb-8">
+                <!-- JS đổ danh sách địa chỉ vào đây -->
+            </div>
+
+            <!-- Form thêm địa chỉ nhanh -->
+            <div class="border-t border-primary/10 pt-6">
+                <h4 class="text-[10px] font-bold uppercase tracking-widest text-text-soft/40 mb-4">Hoặc thêm địa chỉ mới</h4>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" id="newAddressName" placeholder="Họ tên" class="col-span-1 border border-primary/20 rounded-xl px-4 py-3 text-xs outline-none focus:border-accent transition-all">
+                    <input type="text" id="newAddressPhone" placeholder="Số điện thoại" class="col-span-1 border border-primary/20 rounded-xl px-4 py-3 text-xs outline-none focus:border-accent transition-all">
+                    <input type="text" id="newAddressDetail" placeholder="Số nhà, tên đường, Phường/Xã..." class="col-span-2 border border-primary/20 rounded-xl px-4 py-3 text-xs outline-none focus:border-accent transition-all">
+                </div>
+                <button onclick="addNewAddress()" class="w-full mt-4 border border-accent/30 text-accent py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-pink-50 transition-all">Lưu địa chỉ này</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="thanh-toan.js"></script>
+</body>
+</html>

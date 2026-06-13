@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELORA | Liên Hệ - Mỹ Phẩm Botanic Cao Cấp</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Leaflet CSS for map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/chung.css">
+    <link rel="stylesheet" href="lien-he.css">
+</head>
+<body class="font-body text-text-soft antialiased ethereal-bg overflow-x-hidden">
+    <!-- Header - Trang Liên Hệ -->
+<header class="sticky top-0 z-50 bg-white/60 backdrop-blur-xl border-b border-primary/30 px-6 lg:px-20 py-5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center gap-16">
+            <a class="flex items-center gap-2 group" href="../trang-chu/trang-chu.html">
+                <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                <h1 class="text-3xl font-display font-medium tracking-[0.15em] text-text-soft">ELORA</h1>
+            </a>
+            
+            <!-- Navigation Desktop - Liên hệ được active -->
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../trang-chu/trang-chu.html">Trang chủ</a>
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../danh-sach-san-pham/danh-sach-san-pham.html">Sản phẩm</a>
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../gioi-thieu/gioi-thieu.html">Về Elora</a>
+                <a class="text-xs font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors text-accent" href="lien-he.html">Liên hệ</a>
+            </nav>
+        </div>
+
+        <!-- Header Right  -->
+        <div class="flex items-center gap-4">
+            <div class="hidden sm:flex items-center bg-primary/20 rounded-full px-5 py-2">
+                <span class="material-symbols-outlined text-accent text-lg">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-xs w-28 placeholder:text-text-soft/50" placeholder="Tìm kiếm..." type="text" id="searchInput">
+            </div>
+            
+            <div class="relative" id="userMenu">
+                <button class="flex items-center gap-2 p-2 hover:bg-primary/30 rounded-full transition-all" id="userMenuButton">
+                    <span class="material-symbols-outlined text-text-soft" id="userIcon">account_circle</span>
+                    <span class="hidden md:inline text-sm font-medium cursor-pointer" id="userNameDisplay" onclick="window.location.href='../dang-nhap/dang-nhap.html'">Đăng nhập</span>
+                </button>
+                <div class="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-primary/30 hidden z-50" id="userDropdown"></div>
+            </div>
+            
+            <button class="p-2 hover:bg-primary/30 rounded-full transition-all relative" id="cartButton" onclick="handleCartClick()">
+                <span class="material-symbols-outlined text-text-soft">shopping_basket</span>
+                <span class="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full" id="cartNotification"></span>
+            </button>
+            
+            <button class="md:hidden p-2" id="menuButton">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="hidden md:hidden mt-4 pb-4" id="mobileMenu">
+        <nav class="flex flex-col gap-4">
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../trang-chu/trang-chu.html">Trang chủ</a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../danh-sach-san-pham/danh-sach-san-pham.html">Sản phẩm</a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../gioi-thieu/gioi-thieu.html">Về Elora</a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors text-accent" href="lien-he.html">Liên hệ</a>   
+            <hr class="border-primary/30 my-2">
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../dang-nhap/dang-nhap.html">
+                <span class="material-symbols-outlined text-sm align-middle mr-2">login</span>
+                Đăng nhập
+            </a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../dang-ky/dang-ky.html">
+                <span class="material-symbols-outlined text-sm align-middle mr-2">person_add</span>
+                Đăng ký
+            </a>
+            <a class="text-sm font-medium uppercase tracking-[0.2em] hover:text-accent transition-colors" href="../theo-doi-don-hang/theo-doi-don-hang.html">
+                <span class="material-symbols-outlined text-sm align-middle mr-2">receipt</span>
+                Đơn hàng của tôi
+            </a>
+        </nav>
+    </div>
+</header>
+
+
+
+
+        <!-- Main Content -->
+        <main class="flex-1">
+            <!-- Page Header -->
+            <section class="relative px-6 lg:px-20 py-16 lg:py-20 overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full">
+                    <div class="absolute top-20 right-20 w-64 h-64 bg-primary/10 rounded-full blur-[80px]"></div>
+                    <div class="absolute bottom-10 left-10 w-72 h-72 bg-accent/5 rounded-full blur-[100px]"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto relative z-10">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="h-[1px] w-8 bg-accent"></span>
+                            <span class="text-accent font-medium tracking-[0.3em] text-[10px] uppercase">Liên hệ</span>
+                            <span class="h-[1px] w-8 bg-accent"></span>
+                        </div>
+                        <h1 class="text-6xl lg:text-7xl font-display leading-tight text-text-soft mb-6">
+                            Kết nối với <span class="font-script text-accent">ELORA</span>
+                        </h1>
+                        <p class="text-lg font-light text-text-soft/70 max-w-2xl leading-relaxed">
+                            Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn. Hãy để lại thông tin, 
+                            đội ngũ ELORA sẽ phản hồi trong thời gian sớm nhất.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Info Cards -->
+            <section class="px-6 lg:px-20 pb-12">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Address - Hà Nội -->
+                        <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="contact-icon">
+                                <span class="material-symbols-outlined">location_on</span>
+                            </div>
+                            <h3 class="font-display text-xl mb-2">Trụ sở Hà Nội</h3>
+                            <p class="text-text-soft/60 text-sm">
+                                Tòa nhà ELORA, 123 Văn Quán, 
+                                Hà Đông, TP. Hà Nội
+                            </p>
+                            <a href="#" class="contact-link" onclick="centerMap(21.0285, 105.8048)">
+                                Xem bản đồ
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="contact-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="contact-icon">
+                                <span class="material-symbols-outlined">call</span>
+                            </div>
+                            <h3 class="font-display text-xl mb-2">Điện thoại</h3>
+                            <p class="text-text-soft/60 text-sm">
+                                Hotline: <span class="text-accent font-medium">1900 1234</span><br>
+                                Tư vấn: <span class="text-accent font-medium">024 1234 5678</span>
+                            </p>
+                            <a href="tel:19001234" class="contact-link">
+                                Gọi ngay
+                                <span class="material-symbols-outlined text-sm">call</span>
+                            </a>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="contact-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="contact-icon">
+                                <span class="material-symbols-outlined">mail</span>
+                            </div>
+                            <h3 class="font-display text-xl mb-2">Email</h3>
+                            <p class="text-text-soft/60 text-sm">
+                                Hỗ trợ: <span class="text-accent font-medium">support@elora.vn</span><br>
+                                Hợp tác: <span class="text-accent font-medium">hello@elora.vn</span>
+                            </p>
+                            <a href="mailto:support@elora.vn" class="contact-link">
+                                Gửi email
+                                <span class="material-symbols-outlined text-sm">mail</span>
+                            </a>
+                        </div>
+
+                        <!-- Working Hours -->
+                        <div class="contact-card" data-aos="fade-up" data-aos-delay="400">
+                            <div class="contact-icon">
+                                <span class="material-symbols-outlined">schedule</span>
+                            </div>
+                            <h3 class="font-display text-xl mb-2">Giờ làm việc</h3>
+                            <p class="text-text-soft/60 text-sm">
+                                Thứ 2 - Thứ 6: 8:30 - 18:30<br>
+                                Thứ 7: 9:00 - 17:00
+                            </p>
+                            <div class="contact-link opacity-0 pointer-events-none">
+                                <span class="material-symbols-outlined text-sm">schedule</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Form & Map -->
+            <section class="px-6 lg:px-20 py-12">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Contact Form -->
+                        <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-8 border border-primary/30" data-aos="fade-right">
+                            <h2 class="text-3xl font-display mb-8">Gửi tin nhắn cho chúng tôi</h2>
+                            
+                            <form id="contactForm" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Họ và tên <span class="text-accent">*</span></label>
+                                        <input type="text" id="fullName" required 
+                                               class="w-full px-4 py-3 bg-white/80 border border-primary/30 rounded-xl focus:ring-1 focus:ring-accent"
+                                               placeholder="Nguyễn Thị Hương">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Số điện thoại</label>
+                                        <input type="tel" id="phone" 
+                                               class="w-full px-4 py-3 bg-white/80 border border-primary/30 rounded-xl focus:ring-1 focus:ring-accent"
+                                               placeholder="0987654321">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Email <span class="text-accent">*</span></label>
+                                    <input type="email" id="email" required 
+                                           class="w-full px-4 py-3 bg-white/80 border border-primary/30 rounded-xl focus:ring-1 focus:ring-accent"
+                                           placeholder="huong.nguyen@example.com">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Tiêu đề <span class="text-accent">*</span></label>
+                                    <input type="text" id="subject" required 
+                                           class="w-full px-4 py-3 bg-white/80 border border-primary/30 rounded-xl focus:ring-1 focus:ring-accent"
+                                           placeholder="Tiêu đề tin nhắn">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Nội dung <span class="text-accent">*</span></label>
+                                    <textarea id="message" rows="5" required 
+                                              class="w-full px-4 py-3 bg-white/80 border border-primary/30 rounded-xl focus:ring-1 focus:ring-accent"
+                                              placeholder="Nhập nội dung tin nhắn..."></textarea>
+                                </div>
+
+                                <div>
+                                    <button type="submit" 
+                                            class="w-full bg-rose-300 hover:bg-rose-400 text-white font-medium py-4 rounded-full transition-all shadow-lg text-xs tracking-[0.2em] uppercase mb-4">
+                                        Gửi tin nhắn
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Social Media -->
+                            <div class="mt-8 pt-8 border-t border-primary/30">
+                                <p class="text-sm font-medium mb-4">Kết nối với chúng tôi:</p>
+                                <div class="flex gap-4">
+                                    <a href="#" class="social-link">
+                                        <span class="material-symbols-outlined">facebook</span>
+                                    </a>
+                                    <a href="#" class="social-link">
+                                        <span class="material-symbols-outlined">photo_camera</span>
+                                    </a>
+                                    <a href="#" class="social-link">
+                                        <span class="material-symbols-outlined">play_circle</span>
+                                    </a>
+                                    <a href="#" class="social-link">
+                                        <span class="material-symbols-outlined">sms</span>
+                                    </a>
+                                    <a href="#" class="social-link">
+                                        <span class="material-symbols-outlined">tiktok</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Map & Additional Info -->
+                        <div class="space-y-6" data-aos="fade-left">
+                            <!-- Map - Hà Nội -->
+                            <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-2 border border-primary/30 h-[400px] overflow-hidden">
+                                <div id="map" class="w-full h-full rounded-2xl"></div>
+                            </div>
+
+                            <!-- FAQ Preview -->
+                            <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-8 border border-primary/30">
+                                <h3 class="text-2xl font-display mb-6">Câu hỏi thường gặp</h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="faq-item">
+                                        <button class="faq-question w-full text-left flex items-center justify-between">
+                                            <span class="font-medium">Chính sách đổi trả như thế nào?</span>
+                                            <span class="material-symbols-outlined text-accent">expand_more</span>
+                                        </button>
+                                        <div class="faq-answer hidden mt-3 text-sm text-text-soft/60">
+                                            ELORA hỗ trợ đổi trả trong vòng 30 ngày kể từ ngày nhận hàng 
+                                            nếu sản phẩm có lỗi từ nhà sản xuất.
+                                        </div>
+                                    </div>
+
+                                    <div class="faq-item">
+                                        <button class="faq-question w-full text-left flex items-center justify-between">
+                                            <span class="font-medium">Thời gian giao hàng đến Hà Nội mất bao lâu?</span>
+                                            <span class="material-symbols-outlined text-accent">expand_more</span>
+                                        </button>
+                                        <div class="faq-answer hidden mt-3 text-sm text-text-soft/60">
+                                            Giao hàng tiêu chuẩn từ 2-3 ngày làm việc. Giao hàng nhanh từ 1-2 ngày.
+                                        </div>
+                                    </div>
+
+                                    <div class="faq-item">
+                                        <button class="faq-question w-full text-left flex items-center justify-between">
+                                            <span class="font-medium">Có được kiểm tra hàng trước khi thanh toán không?</span>
+                                            <span class="material-symbols-outlined text-accent">expand_more</span>
+                                        </button>
+                                        <div class="faq-answer hidden mt-3 text-sm text-text-soft/60">
+                                            Có, bạn có thể kiểm tra số lượng và tình trạng bên ngoài của sản phẩm trước khi thanh toán.
+                                        </div>
+                                    </div>
+
+                                    <div class="faq-item">
+                                        <button class="faq-question w-full text-left flex items-center justify-between">
+                                            <span class="font-medium">Làm sao để biết sản phẩm phù hợp với da?</span>
+                                            <span class="material-symbols-outlined text-accent">expand_more</span>
+                                        </button>
+                                        <div class="faq-answer hidden mt-3 text-sm text-text-soft/60">
+                                            Đội ngũ tư vấn của ELORA sẵn sàng hỗ trợ bạn 24/7 qua hotline hoặc chat trực tuyến.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 text-center">
+                                    <a href="#" class="text-accent text-sm hover:underline">
+                                        Xem tất cả câu hỏi
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hà Nội Locations -->
+            <section class="px-6 lg:px-20 py-12">
+                <div class="max-w-7xl mx-auto">
+                    <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-8 border border-primary/30" data-aos="fade-up">
+                        <div class="flex flex-col lg:flex-row gap-8">
+                            <!-- Store Info - Hà Nội -->
+                            <div class="lg:w-1/3">
+                                <h3 class="text-2xl font-display mb-4">Hệ thống cửa hàng tại Hà Nội</h3>
+                                <div class="space-y-4">
+                                    <div class="store-item active" data-lat="21.0285" data-lng="105.8048" data-name="ELORA Hà Đông">
+                                        <h4 class="font-medium mb-1">ELORA Hà Đông (Trụ sở chính)</h4>
+                                        <p class="text-sm text-text-soft/60">Tòa nhà ELORA, 123 Văn Quán, Q. Hà Đông</p>
+                                        <p class="text-sm text-accent">Hotline: 024 1234 5678</p>
+                                    </div>
+                                    <div class="store-item" data-lat="21.0325" data-lng="105.8135" data-name="ELORA Hoàn Kiếm">
+                                        <h4 class="font-medium mb-1">ELORA Hoàn Kiếm</h4>
+                                        <p class="text-sm text-text-soft/60">456 Tràng Tiền, P. Tràng Tiền, Q. Hoàn Kiếm</p>
+                                        <p class="text-sm text-accent">Hotline: 024 2345 6789</p>
+                                    </div>
+                                    <div class="store-item" data-lat="21.0436" data-lng="105.8218" data-name="ELORA Đống Đa">
+                                        <h4 class="font-medium mb-1">ELORA Đống Đa</h4>
+                                        <p class="text-sm text-text-soft/60">789 Tây Sơn, P. Quang Trung, Q. Đống Đa</p>
+                                        <p class="text-sm text-accent">Hotline: 024 3456 7890</p>
+                                    </div>
+                                    <div class="store-item" data-lat="21.0196" data-lng="105.8342" data-name="ELORA Hai Bà Trưng">
+                                        <h4 class="font-medium mb-1">ELORA Hai Bà Trưng</h4>
+                                        <p class="text-sm text-text-soft/60">321 Bạch Mai, P. Bạch Mai, Q. Hai Bà Trưng</p>
+                                        <p class="text-sm text-accent">Hotline: 024 4567 8901</p>
+                                    </div>
+                                    <div class="store-item" data-lat="21.0482" data-lng="105.7995" data-name="ELORA Tây Hồ">
+                                        <h4 class="font-medium mb-1">ELORA Tây Hồ</h4>
+                                        <p class="text-sm text-text-soft/60">654 Lạc Long Quân, P. Nhật Tân, Q. Tây Hồ</p>
+                                        <p class="text-sm text-accent">Hotline: 024 5678 9012</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Mini Map Preview -->
+                            <div class="lg:w-2/3 h-[400px] rounded-2xl overflow-hidden border border-primary/30">
+                                <div id="miniMap" class="w-full h-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter Section -->
+            <section class="px-6 lg:px-20 py-20 bg-primary/5">
+                <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+                    <h2 class="text-4xl lg:text-5xl font-display mb-4">Đăng ký nhận tin</h2>
+                    <p class="text-text-soft/60 mb-8">
+                        Nhận thông tin về sản phẩm mới, chương trình khuyến mãi và bí quyết làm đẹp từ ELORA.
+                    </p>
+                    
+                    <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto" id="newsletterForm">
+                        <input type="email" placeholder="Email của bạn" required 
+                               class="flex-1 px-6 py-4 bg-white/80 border border-primary/30 rounded-full focus:ring-1 focus:ring-accent">
+                        <button type="submit" 
+                            class="border border-accent/30 hover:bg-primary/20 text-text-soft font-medium px-10 py-4 rounded-full transition-all text-xs tracking-[0.2em] uppercase">>
+                            Đăng ký
+                        </button>
+                    </form>
+                    
+                    <p class="text-xs text-text-soft/40 mt-4">
+                        Chúng tôi cam kết không spam và bảo mật thông tin của bạn.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+         <!-- Footer -->
+        <footer class="bg-[#2D2124] text-white/90 py-24 px-6 lg:px-20 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+            
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+                    <!-- Brand Info -->
+                    <div class="space-y-8">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                            <h2 class="text-3xl font-display tracking-[0.1em]">ELORA</h2>
+                        </div>
+                        <p class="text-white/60 text-sm leading-relaxed font-light">
+                            Phân phối mỹ phẩm chính hãng, đồng hành cùng vẻ đẹp tự nhiên của bạn.
+                        </p>
+                        <div class="flex gap-5">
+                            <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-500" href="#">
+                                <span class="material-symbols-outlined text-lg">language</span>
+                            </a>
+                            <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-500" href="#">
+                                <span class="material-symbols-outlined text-lg">photo_camera</span>
+                            </a>
+                            <a class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-500" href="#">
+                                <span class="material-symbols-outlined text-lg">play_circle</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-medium mb-3 tracking-[0.2em] uppercase text-[10px] text-accent">Liên hệ</h4>
+                            <p class="text-white/50 text-[13px] font-light">Email: hello@elora.vn</p>
+                            <p class="text-white/50 text-[13px] font-light">Hotline: 1900 1234</p>
+                            <p class="text-white/50 text-[13px] font-light">Địa chỉ: 123 Văn Quán, Hà Đông, TP. Hà Nội</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium mb-3 tracking-[0.2em] uppercase text-[10px] text-accent">Giờ làm việc</h4>
+                            <p class="text-white/50 text-[13px] font-light">Thứ 2 - Thứ 6: 8:30 - 18:30</p>
+                            <p class="text-white/50 text-[13px] font-light">Thứ 7: 9:00 - 17:00</p>
+                        </div>
+                    </div>
+
+                    <!-- Support -->
+                    <div>
+                        <h4 class="font-medium mb-8 tracking-[0.2em] uppercase text-[10px] text-accent">Hỗ trợ</h4>
+                        <ul class="space-y-5 text-[13px] font-light text-white/50">
+                            <li><a class="hover:text-accent transition-colors" href="#">Chăm sóc khách hàng</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="#">Vận chuyển & Đổi trả</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="../gioi-thieu/gioi-thieu.html">Giới thiệu</a></li>
+                            <li><a class="hover:text-accent transition-colors" href="../lien-he/lien-he.html">Liên hệ</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="font-medium mb-3 tracking-[0.2em] uppercase text-[10px] text-accent">Nhận thông tin</h4>
+                            <p class="text-white/50 text-[13px] font-light">Đăng ký để nhận thông tin về sản phẩm mới, ưu đãi và bí quyết chăm sóc da từ Elora.</p>
+                        </div>
+                        <form class="space-y-4" id="newsletterForm">
+                            <div class="relative">
+                                <input class="bg-white/5 border-b border-white/20 border-t-0 border-x-0 rounded-none w-full px-0 py-3 text-sm focus:ring-0 focus:border-accent text-white placeholder:text-white/20" 
+                                       placeholder="Email của bạn" 
+                                       type="email"
+                                       id="newsletterEmail"
+                                       required>
+                            </div>
+                            <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white font-medium py-4 rounded-full text-[10px] tracking-[0.3em] uppercase transition-all shadow-lg shadow-black/20">
+                                Đăng ký
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] text-white/30 uppercase tracking-[0.3em]">
+                    <p>© 2026 ELORA BEAUTY. Nâng niu vẻ đẹp tự nhiên.</p>
+                    <div class="flex gap-8">
+                        <a class="hover:text-white transition-colors" href="#">Chính sách</a>
+                        <a class="hover:text-white transition-colors" href="#">Điều khoản</a>
+                        <a class="hover:text-white transition-colors" href="#">Cookie</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay hidden" id="successModal">
+        <div class="modal-content p-8 max-w-md">
+            <div class="text-center">
+                <div class="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
+                    <span class="material-symbols-outlined text-5xl text-green-500">check_circle</span>
+                </div>
+                <h3 class="text-3xl font-display mb-4">Gửi tin nhắn thành công!</h3>
+                <p class="text-text-soft/60 mb-6">Cảm ơn bạn đã liên hệ với ELORA. Chúng tôi sẽ phản hồi trong thời gian sớm nhất.</p>
+                <button class="bg-accent hover:bg-accent/80 text-white font-medium px-8 py-3 rounded-full transition-all text-xs tracking-[0.2em] uppercase" onclick="closeSuccessModal()">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="lien-he.js"></script>
+</body>
+</html>

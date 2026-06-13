@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELORA | Theo Dõi Đơn Hàng</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/chung.css">
+    
+    <style>
+        .fill-1 { font-variation-settings: 'FILL' 1; }
+        .animate-fadeIn { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .filter-tab {
+            transition: all 0.3s ease;
+            background-color: transparent;
+            color: #666;
+        }
+        .filter-tab.active {
+            background-color: #2D2124 !important;
+            color: white !important;
+            box-shadow: 0 4px 10px rgba(45,33,36,0.2);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-overlay.hidden {
+            display: none;
+        }
+        .modal-card {
+            background: white;
+            border-radius: 2.5rem;
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="font-body text-text-soft antialiased ethereal-bg overflow-x-hidden">
+
+    <header class="sticky top-0 z-50 bg-white/60 backdrop-blur-xl border-b border-primary/30 px-6 lg:px-20 py-5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a class="flex items-center gap-2 group" href="../trang-chu/trang-chu.html">
+                <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                <h1 class="text-3xl font-display font-medium tracking-[0.15em] text-text-soft uppercase">ELORA</h1>
+            </a>
+            <div class="flex items-center gap-4">
+                <div id="userNameDisplay" class="hidden md:block text-sm font-medium">...</div>
+                <button class="p-2 hover:bg-primary/30 rounded-full relative" onclick="window.location.href='../gio-hang/gio-hang.html'">
+                    <span class="material-symbols-outlined text-text-soft">shopping_basket</span>
+                    <span id="cartNotification" class="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full hidden"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <!-- Page Header -->
+        <!-- Page Header -->
+<!-- Page Header -->
+<section class="relative px-6 lg:px-20 py-16 text-center">
+    <div class="max-w-7xl mx-auto relative z-10">
+        <span class="text-accent font-medium tracking-[0.3em] text-[10px] uppercase block mb-4 italic">Theo dõi đơn hàng</span>
+        <h1 class="text-6xl font-display text-text-soft mb-6">
+            Đơn hàng <span class="font-script text-accent text-7xl">của bạn</span>
+        </h1>
+        <p class="text-lg font-light text-text-soft/70 max-w-2xl mx-auto leading-relaxed">
+            Theo dõi trạng thái và lịch sử các đơn hàng đã đặt tại ELORA
+        </p>
+    </div>
+</section>
+
+        <!-- Filter Tabs - ĐÃ SỬA MÀU NÂU ĐEN -->
+        <section class="px-6 lg:px-20 mb-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-2 border border-primary/30">
+                    <div class="flex flex-wrap gap-2 justify-center" id="orderFilterTabs">
+                        <button class="filter-tab active px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all" data-filter="all">Tất cả đơn</button>
+                        <button class="filter-tab px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all" data-filter="PENDING">Chờ xác nhận</button>
+                        <button class="filter-tab px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all" data-filter="CONFIRMED">Đã xác nhận</button>
+                        <button class="filter-tab px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all" data-filter="SHIPPING">Đang giao</button>
+                        <button class="filter-tab px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all" data-filter="DELIVERED">Đã giao</button>
+                        <button class="filter-tab px-6 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all" data-filter="CANCELLED">Đã hủy</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders List -->
+        <section class="px-6 lg:px-20 pb-24">
+            <div class="max-w-5xl mx-auto">
+                <div id="loadingState" class="text-center py-20 hidden">
+                    <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-accent mx-auto mb-4"></div>
+                    <p class="text-[10px] uppercase tracking-widest text-text-soft/40">Đang tải đơn hàng...</p>
+                </div>
+
+                <!-- Nơi JS đổ danh sách đơn hàng -->
+                <div class="space-y-6" id="ordersContainer"></div>
+
+                <div id="emptyState" class="text-center py-32 hidden">
+                    <span class="material-symbols-outlined text-6xl text-accent/10 mb-4">inventory_2</span>
+                    <h3 class="text-2xl font-display mb-6">Bạn chưa có đơn hàng nào</h3>
+                    <a href="../danh-sach-san-pham/danh-sach-san-pham.html" class="bg-accent text-white px-10 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg hover:bg-accent/80 transition-all">Mua sắm ngay</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Chi tiết đơn hàng -->
+    <div class="modal-overlay hidden" id="orderDetailModal">
+        <div class="modal-card max-w-2xl w-full p-0 overflow-hidden" id="orderDetailContent"></div>
+    </div>
+
+    <!-- Modal Hóa đơn -->
+    <div class="modal-overlay hidden" id="invoiceModal">
+        <div class="modal-card max-w-4xl w-full p-0" id="invoiceContent"></div>
+    </div>
+
+    <footer class="bg-[#2D2124] text-white/90 py-16 text-center mt-20">
+        <h2 class="text-3xl font-display tracking-[0.2em] mb-4 uppercase">ELORA</h2>
+        <p class="text-white/20 text-[9px] uppercase tracking-[0.4em]">© 2026 ELORA BOTANIC BEAUTY.</p>
+    </footer>
+
+    <script src="theo-doi-don-hang.js"></script>
+</body>
+</html>

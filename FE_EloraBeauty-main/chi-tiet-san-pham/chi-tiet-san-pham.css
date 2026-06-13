@@ -1,0 +1,370 @@
+/* ===== ELORA - Chi Tiết Sản Phẩm Styles ===== */
+
+/* Product Gallery */
+.product-gallery {
+    position: relative;
+}
+
+.thumbnail-swiper {
+    margin-top: 1rem;
+    height: 100px;
+}
+
+.thumbnail-swiper .swiper-slide {
+    width: 100px;
+    height: 100px;
+    border-radius: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.thumbnail-swiper .swiper-slide-thumb-active {
+    opacity: 1;
+    border-color: #f8bbd0;
+}
+
+.thumbnail-swiper .swiper-slide:hover {
+    opacity: 0.8;
+}
+
+.thumbnail-swiper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Product Info */
+.volume-option {
+    transition: all 0.3s ease;
+}
+
+.volume-option.active {
+    background: #f8bbd0;
+    color: white;
+    border-color: #f8bbd0;
+}
+
+/* Tabs */
+.tab-btn {
+    position: relative;
+    color: rgba(93, 64, 55, 0.5);
+}
+
+.tab-btn.active {
+    color: #f8bbd0;
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 100%;
+    height: 2px;
+    background: #f8bbd0;
+    transition: transform 0.3s ease;
+}
+
+.tab-btn.active::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.tab-pane {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Quantity Input */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* Ingredients Grid */
+.ingredient-item {
+    padding: 1.5rem;
+    background: white;
+    border-radius: 1rem;
+    border: 1px solid rgba(252, 228, 236, 0.5);
+    transition: all 0.3s ease;
+}
+
+.ingredient-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(248, 187, 208, 0.1);
+}
+
+.ingredient-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(248, 187, 208, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.ingredient-icon .material-symbols-outlined {
+    color: #f8bbd0;
+    font-size: 24px;
+}
+
+/* Usage Steps */
+.usage-step {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 1rem;
+    border: 1px solid rgba(252, 228, 236, 0.5);
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f8bbd0;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Reviews */
+.review-item {
+    padding: 1.5rem;
+    background: white;
+    border-radius: 1rem;
+    border: 1px solid rgba(252, 228, 236, 0.5);
+    transition: all 0.3s ease;
+}
+
+.review-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(248, 187, 208, 0.1);
+}
+
+.review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(248, 187, 208, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #f8bbd0;
+}
+
+.review-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.review-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.review-image:hover img {
+    transform: scale(1.1);
+}
+
+/* Related Products Swiper */
+.related-swiper {
+    padding: 1rem 0;
+}
+
+.related-swiper .swiper-slide {
+    height: auto;
+}
+
+.related-product-card {
+    background: white;
+    border-radius: 2rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(252, 228, 236, 0.5);
+}
+
+.related-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(248, 187, 208, 0.15);
+}
+
+.related-product-image {
+    aspect-ratio: 1;
+    overflow: hidden;
+}
+
+.related-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.related-product-card:hover .related-product-image img {
+    transform: scale(1.1);
+}
+
+.related-product-info {
+    padding: 1.5rem;
+}
+
+.related-product-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.related-product-price {
+    color: #f8bbd0;
+    font-weight: 500;
+}
+
+/* Quick Add Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9);
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+/* Floating Elements */
+.floating-buy {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 1rem;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: 100;
+}
+
+.floating-buy.show {
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .floating-buy {
+        transform: translateY(0);
+    }
+}
+
+/* Loading Skeleton */
+.skeleton {
+    background: linear-gradient(90deg, #fce4ec 25%, #f8bbd0 50%, #fce4ec 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .tab-btn {
+        font-size: 0.75rem;
+        padding: 0.75rem 0.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-gallery {
+        margin-bottom: 2rem;
+    }
+    
+    .tab-nav {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    
+    .usage-step {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .step-number {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .floating-buy,
+    .modal-overlay,
+    .related-swiper {
+        display: none;
+    }
+}

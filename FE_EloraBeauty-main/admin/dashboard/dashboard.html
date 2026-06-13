@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELORA | Admin Dashboard</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../css/adminchung.css">
+    <link rel="stylesheet" href="../admin.css">
+</head>
+<body class="font-body text-text-soft antialiased bg-background-light">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <span class="material-symbols-outlined text-accent text-3xl">local_florist</span>
+                <h1 class="text-2xl font-display font-medium tracking-[0.15em] text-text-soft">ELORA</h1>
+            </div>
+            
+            <nav class="admin-nav">
+                <ul>
+                    <li class="active">
+                        <a href="dashboard.html">
+                            <span class="material-symbols-outlined">dashboard</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../sanpham/san-pham.html">
+                            <span class="material-symbols-outlined">inventory_2</span>
+                            <span>Sản phẩm</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../donhang/don-hang.html">
+                            <span class="material-symbols-outlined">shopping_bag</span>
+                            <span>Đơn hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../khachhang/khach-hang.html">
+                            <span class="material-symbols-outlined">group</span>
+                            <span>Khách hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../magiamgia/ma-giam-gia.html">
+                            <span class="material-symbols-outlined">local_offer</span>
+                            <span>Mã giảm giá</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../caidat/cai-dat.html">
+                            <span class="material-symbols-outlined">settings</span>
+                            <span>Cài đặt</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="admin-support">
+                <div class="support-card">
+                    <span class="material-symbols-outlined text-accent">support_agent</span>
+                    <div>
+                        <p class="font-medium text-sm">Hỗ trợ 24/7</p>
+                        <p class="text-xs text-text-soft/40">Liên hệ ngay</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div class="search-box">
+                    <span class="material-symbols-outlined text-accent">search</span>
+                    <input type="text" placeholder="Tìm kiếm sản phẩm, đơn hàng...">
+                </div>
+                
+                <!-- Admin User Dropdown -->
+                <div class="admin-user">
+                    <button class="notification-btn">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="notification-btn">
+                        <span class="material-symbols-outlined">mail</span>
+                        <span class="notification-badge">5</span>
+                    </button>
+                    
+                    <!-- Avatar với dropdown -->
+                    <div class="admin-avatar-container">
+                        <div class="admin-avatar" id="adminAvatarBtn">
+                            <span>AD</span>
+                        </div>
+                        
+                        <!-- Dropdown menu -->
+                        <div class="admin-dropdown hidden" id="adminDropdown">
+                            <div class="dropdown-header">
+                                <div class="dropdown-avatar">AD</div>
+                                <div class="dropdown-info">
+                                    <p class="dropdown-name">Admin</p>
+                                    <p class="dropdown-email">admin@elora.vn</p>
+                                </div>
+                            </div>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item text-red-500" id="logoutBtn">
+                                    <span class="material-symbols-outlined">logout</span>
+                                    <span>Đăng xuất</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="admin-content">
+                <!-- Stats Cards - Sẽ được cập nhật động -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p class="stat-label">Đơn hàng</p>
+                            <p class="stat-value" id="totalOrders">0</p>
+                        </div>
+                        <div class="stat-icon bg-primary/20">
+                            <span class="material-symbols-outlined text-accent">shopping_bag</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p class="stat-label">Doanh thu</p>
+                            <p class="stat-value" id="totalRevenue">0₫</p>
+                        </div>
+                        <div class="stat-icon bg-primary/20">
+                            <span class="material-symbols-outlined text-accent">payments</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p class="stat-label">Sản phẩm</p>
+                            <p class="stat-value" id="totalProducts">0</p>
+                        </div>
+                        <div class="stat-icon bg-primary/20">
+                            <span class="material-symbols-outlined text-accent">inventory</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p class="stat-label">Khách hàng</p>
+                            <p class="stat-value" id="totalCustomers">0</p>
+                        </div>
+                        <div class="stat-icon bg-primary/20">
+                            <span class="material-symbols-outlined text-accent">group</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sản phẩm nổi bật -->
+                <div class="section-header">
+                    <h2 class="section-title">Sản phẩm nổi bật</h2>
+                    <a href="../sanpham/san-pham.html" class="section-link">
+                        Xem tất cả
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+                
+                <div class="product-grid" id="featuredProducts">
+                    <!-- Loading -->
+                    <div class="text-center py-8 text-text-soft/60">Đang tải sản phẩm...</div>
+                </div>
+
+                <!-- Đơn hàng mới -->
+                <div class="section-header">
+                    <h2 class="section-title">Đơn hàng mới</h2>
+                    <a href="../donhang/don-hang.html" class="section-link">
+                        Quản lý đơn hàng
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+                
+                <div class="orders-table-container">
+                    <table class="orders-table" id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Khách hàng</th>
+                                <th>Sản phẩm</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersList">
+                            <tr><td colspan="6" class="text-center py-8 text-text-soft/60">Đang tải đơn hàng...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="faq-section">
+                    <h3 class="faq-title">
+                        <span class="material-symbols-outlined text-accent">help</span>
+                        Câu hỏi thường gặp
+                    </h3>
+                    
+                    <div class="faq-grid" id="faqList">
+                        <div class="text-center py-8 text-text-soft/60">Đang tải câu hỏi...</div>
+                    </div>
+                    
+                    <div class="tiktok-card">
+                        <div>
+                            <h4>
+                                <i class="fab fa-tiktok text-accent"></i>
+                                Kết nối TikTok ELORA
+                            </h4>
+                            <p>Quản lý và theo dõi các chiến dịch marketing trên TikTok.</p>
+                        </div>
+                        <button class="tiktok-btn" id="tiktokBtn">
+                            Theo dõi
+                            <span class="material-symbols-outlined text-sm">open_in_new</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="admin-footer">
+                <div class="footer-content">
+                    <div class="footer-col">
+                        <h5>🌸 ELORA</h5>
+                        <p>Phân phối mỹ phẩm chính hãng, đồng hành cùng vẻ đẹp tự nhiên của bạn.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h5>Liên hệ</h5>
+                        <ul>
+                            <li><i class="fas fa-envelope"></i> hello@elora.vn</li>
+                            <li><i class="fas fa-phone-alt"></i> 1900 1234</li>
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Văn Quán, Hà Đông, HN</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h5>Hỗ trợ</h5>
+                        <ul>
+                            <li><a href="#">Chăm sóc khách hàng</a></li>
+                            <li><a href="#">Vận chuyển & Đổi trả</a></li>
+                            <li><a href="../../gioi-thieu/gioi-thieu.html">Giới thiệu</a></li>
+                            <li><a href="../../lien-he/lien-he.html">Liên hệ</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h5>Nhận thông tin</h5>
+                        <p>Đăng ký để nhận ưu đãi và bí quyết chăm sóc da.</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Email của bạn" id="newsletterEmail">
+                            <button id="newsletterBtn">ĐK</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>© 2026 ELORA BEAUTY. Nâng niu vẻ đẹp tự nhiên.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../../js/main.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
